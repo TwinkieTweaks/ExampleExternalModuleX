@@ -8,8 +8,8 @@ A template used for making C++ modules for [TwinkieX](https://github.com/Twinkie
 ExampleExternalModuleX/
 ├── src/          Your module: dllmain.cpp (the module itself) and the precompiled header (pch.h, pch.cpp, framework.h)
 ├── sdk/          TwinkieX module API: IModule, ILoggert, Exports, Offsets, TMTypes, TwinkTrackmania, TMText/
-├── vendor/imgui/ Dear ImGui headers
-├── lib/          TwinkieX import library to link against (Twinkie<GAME>.lib)
+├── vendor/       Headers for the libraries TwinkieX exports: imgui/ (Dear ImGui, docking), implot/ (ImPlot), minhook/ (MinHook), nanovg/ (NanoVG)
+├── lib/          TwinkieX import libraries to link against, one per game (Twinkie<GAME>.lib)
 └── ExampleExternalModuleX.sln / .vcxproj
 ```
 

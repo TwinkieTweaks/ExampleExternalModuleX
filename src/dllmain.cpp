@@ -4,12 +4,7 @@
 class MyModule : public IModule
 {
 public:
-    MyModule(TwinkTrackmania& TrackmaniaMgr, ILoggert& Loggert)
-    {
-        this->Twinkie = &TrackmaniaMgr;
-        this->Name = "My module";
-        this->ID = "MyModule";
-    }
+    MyModule(TwinkTrackmania& TrackmaniaMgr, ILoggert& Loggert) : IModule(TrackmaniaMgr, Loggert, "MyModule", "My module") {}
 
     virtual ~MyModule() {}
 

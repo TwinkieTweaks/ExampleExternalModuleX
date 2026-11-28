@@ -81,6 +81,10 @@
     <ClInclude Include="vendor\imgui\imstb_truetype.h">
       <Filter>Vendor\imgui</Filter>
     </ClInclude>
+    <ClInclude Include="vendor\minhook\include\MinHook.h" />
+    <ClInclude Include="vendor\implot\implot.h" />
+    <ClInclude Include="vendor\implot\implot_internal.h" />
+    <ClInclude Include="vendor\nanovg\nanovg.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\dllmain.cpp">
@@ -90,6 +94,9 @@
       <Filter>Module</Filter>
     </ClCompile>
     <ClCompile Include="sdk\Offsets.cpp">
+      <Filter>SDK</Filter>
+    </ClCompile>
+    <ClCompile Include="sdk\TMTypes.cpp">
       <Filter>SDK</Filter>
     </ClCompile>
   </ItemGroup>

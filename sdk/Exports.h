@@ -9,4 +9,4 @@
 
 using ModuleCreateFn = IModule * (*)(TwinkTrackmania*, ILoggert*);
 
-extern __declspec(dllimport) void AddModuleToQueue(ModuleCreateFn CreateModuleFn);
+extern TWINKIEX_API void AddModuleToQueue(ModuleCreateFn CreateModuleFn);

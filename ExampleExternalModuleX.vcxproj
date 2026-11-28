@@ -645,10 +645,14 @@
     <ClInclude Include="sdk\TMTypes.h" />
     <ClInclude Include="sdk\TwinkTrackmania.h" />
     <ClInclude Include="vendor\minhook\include\MinHook.h" />
+    <ClInclude Include="vendor\implot\implot.h" />
+    <ClInclude Include="vendor\implot\implot_internal.h" />
+    <ClInclude Include="vendor\nanovg\nanovg.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="sdk\Offsets.cpp" />
+    <ClCompile Include="sdk\TMTypes.cpp" />
     <ClCompile Include="src\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
