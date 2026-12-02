@@ -3,7 +3,11 @@
 #include "IModule.h"
 #include "ILoggert.h"
 #include "Arch.h"
-#pragma comment(lib, "Twinkie" TWINKIEX_GAME ".lib")
+#ifdef X64
+#pragma comment(lib, "TwinkieX64.lib")
+#else
+#pragma comment(lib, "TwinkieX86.lib")
+#endif
 #include "imgui/imgui.h"
 #include "minhook/include/MinHook.h"
 

@@ -5,7 +5,8 @@
 
 DWORD ProtFlags;
 
-#ifdef TMCN
+
+#ifdef X64
 const char* g_MemberTypeNames[] = {
         "ACTION",
         "BOOL",
@@ -1067,12 +1068,10 @@ const char* g_MemberTypeNames[] = {
         "ISO3ARRAY",
         "ISO3BUFFER",
         "ISO3BUFFERCAT",
-#ifdef TMU
         "ID",
         "IDARRAY",
         "IDBUFFER",
         "IDBUFFERCAT",
-#endif
         "NATURAL",
         "NATURALARRAY",
         "NATURALBUFFER",
@@ -1087,12 +1086,10 @@ const char* g_MemberTypeNames[] = {
         "STRINGARRAY",
         "STRINGBUFFER",
         "STRINGBUFFERCAT",
-#ifndef TM1
         "STRINGINT",
         "STRINGINTARRAY",
         "STRINGINTBUFFER",
         "STRINGINTBUFFERCAT",
-#endif
         "VEC2",
         "VEC2ARRAY",
         "VEC2BUFFER",
@@ -1141,12 +1138,10 @@ const char* g_MemberTypeSignatures[] = {
         "MwFastArray<iso3>",
         "MwFastBuffer<iso3>",
         "MwFastBufferCat<iso3>",
-#ifdef TMU
         "MwId",
         "MwFastArray<MwId>",
         "MwFastBuffer<MwId>",
         "MwFastBufferCat<MwId>",
-#endif
         "uint",
         "MwFastArray<uint>",
         "MwFastBuffer<uint>",
@@ -1161,12 +1156,10 @@ const char* g_MemberTypeSignatures[] = {
         "MwFastArray<string>",
         "MwFastBuffer<string>",
         "MwFastBufferCat<string>",
-#ifndef TM1
         "wstring",
         "MwFastArray<wstring>",
         "MwFastBuffer<wstring>",
         "MwFastBufferCat<wstring>",
-#endif
         "vec2",
         "MwFastArray<vec2>",
         "MwFastBuffer<vec2>",
