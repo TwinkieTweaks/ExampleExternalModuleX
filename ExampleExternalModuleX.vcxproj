@@ -194,6 +194,7 @@
     <ClInclude Include="sdk\TMText\TMText.h" />
     <ClInclude Include="sdk\TMTypes.h" />
     <ClInclude Include="sdk\TwinkTrackmania.h" />
+    <ClInclude Include="sdk\TwinkNotifications.h" />
     <ClInclude Include="vendor\minhook\include\MinHook.h" />
     <ClInclude Include="vendor\implot\implot.h" />
     <ClInclude Include="vendor\implot\implot_internal.h" />

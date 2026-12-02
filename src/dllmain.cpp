@@ -14,6 +14,8 @@ public:
 
         ImGui::Text("\\$f00Funk\\$0f0y\\$f00.");
 
+        if (ImGui::Button("Show a notification")) ShowNotification("My module", "Hello from C++!");
+
         ImGui::End();
     }
 };
