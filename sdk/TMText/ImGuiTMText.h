@@ -1,5 +1,5 @@
 #include "TMText.h"
-#include <imgui/imgui.h>
+#include "imgui/imgui.h"
 #pragma once
 
 namespace ImGui
@@ -17,15 +17,7 @@ namespace ImGui
 		bool ApplyFormatSpecifier(const TrackmaniaText::FormatSpecifier& Specifier);
 	};
 
-	struct FormatChunk
-	{
-		FormatState State = {};
-		std::string String = "";
-
-		void Render();
-	};
-
-	void TextTrackmania(const char* Text);
+	void TextTrackmania(const char* Text, TrackmaniaText::TextSyntax Syntax = TrackmaniaText::TextSyntax::Overlay);
 
 	struct FormatGroup
 	{

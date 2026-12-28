@@ -112,8 +112,21 @@ public:
 		return MemberInfo->MemberOffset == 0xFFFFFFFFU;
 	}
 
+	static uint32_t GetMemberFlags(const CMwMemberInfo* MemberInfo)
+	{
+		return *(const uint32_t*)((uintptr_t)MemberInfo + O_M_CMWMEMBERINFO_FLAGS);
+	}
+
+	static bool IsReadOnly(const CMwMemberInfo* MemberInfo)
+	{
+		return (GetMemberFlags(MemberInfo) & ((uint32_t)CMwMemberInfo::SET | (uint32_t)CMwMemberInfo::VIRTUAL_SET)) == 0;
+	}
+
 	// Pushes member to stack.
 	TWINKIEX_API void PushToStack(CMwStack* Stack, CMwMemberInfo* MemberInfo);
+#ifdef X86
+	TWINKIEX_API void PushToStack(CMwStack* Stack, uint32_t Index);
+#endif
 
 	// Gets the stack item type a PROC parameter must be passed as. Returns ITEM_MEMBER if the type isn't supported.
 	TWINKIEX_API static CMwStack::ItemType GetProcParamItemType(const CMwMemberInfoProc::Type& ParamType);
@@ -142,6 +155,16 @@ public:
 
 	// Gets the game type.
 	TWINKIEX_API __declspec(noinline) EGame GetGame();
+
+	TWINKIEX_API __declspec(noinline) CMwNod* GetCmdBufferCore();
+	TWINKIEX_API __declspec(noinline) CMwNod* GetSystemConfig();
+	TWINKIEX_API __declspec(noinline) CMwNod* GetSystemEngine();
+	TWINKIEX_API static bool IsReadable(uintptr_t Address, size_t Size);
+	TWINKIEX_API CMwNod* GetNodFid(CMwNod* Nod);
+	TWINKIEX_API void AddRefNod(CMwNod* Nod);
+	TWINKIEX_API void ReleaseNod(CMwNod* Nod);
+	TWINKIEX_API CMwNod* LoadFidNod(CMwNod* Fid);
+	TWINKIEX_API static bool IsNodKindOf(CMwNod* Nod, std::string_view ClassName);
 
 #ifdef X64
 	// Gets the game's DirectX swap chain, only for TMCN/D3D11

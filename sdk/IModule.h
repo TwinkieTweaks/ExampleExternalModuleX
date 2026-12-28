@@ -3,6 +3,9 @@
 #include "TwinkTrackmania.h"
 #include "ILoggert.h"
 #include "imgui/imgui.h"
+#include <string>
+
+namespace Gecko { struct SettingsSection; }
 
 // The module interface base-class.
 class IModule
@@ -24,6 +27,8 @@ public:
 
 	// Controls whether or not the module is enabled. Use sparingly, as disabling an enabled module makes it unable to render anything.
 	bool Enabled = true;
+
+	bool RendersSettings = true;
 
 	// Behaviors
 
@@ -48,5 +53,24 @@ public:
 	virtual void RenderMenuMain() {};
 
 	// Called every frame when the module's settings menu is open
-	virtual void RenderSettings() {};
+	virtual void RenderSettings() { RendersSettings = false; };
+
+	enum class InputBlocking : int32_t { DoNothing = 0, Block = 1 };
+
+	virtual void Main() {};
+	virtual void RenderEarly() {};
+	virtual void Update(float DeltaMs) { (void)DeltaMs; };
+	virtual void SimulationStep() {};
+	virtual void OnEnabled() {};
+	virtual void OnDisabled() {};
+	virtual void OnDestroyed() {};
+	virtual void OnSettingsChanged() {};
+	virtual void OnSettingsSave(Gecko::SettingsSection& Section) { (void)Section; };
+	virtual void OnSettingsLoad(Gecko::SettingsSection& Section) { (void)Section; };
+	virtual InputBlocking OnKeyPress(bool Down, int Key) { (void)Down; (void)Key; return InputBlocking::DoNothing; };
+	virtual InputBlocking OnMouseButton(bool Down, int Button, int X, int Y) { (void)Down; (void)Button; (void)X; (void)Y; return InputBlocking::DoNothing; };
+	virtual void OnMouseMove(int X, int Y) { (void)X; (void)Y; };
+	virtual InputBlocking OnMouseWheel(int X, int Y) { (void)X; (void)Y; return InputBlocking::DoNothing; };
+	virtual void OnProtocolUrl(const std::string& Path) { (void)Path; };
+	virtual void OnLoadCallback(CMwNod* Nod) { (void)Nod; };
 };

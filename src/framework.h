@@ -20,3 +20,4 @@
 #include "Offsets.h"
 #include "Exports.h"
 #include "TwinkNotifications.h"
+#include "ModuleApi.h"
